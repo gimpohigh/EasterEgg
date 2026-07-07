@@ -11,24 +11,24 @@
             height: 100vh;
             margin: 0;
             
-            /* 요소를 화면 정중앙에 배치 (Flexbox) */
+            /* 기기 화면 모서리에 글자가 완전히 바짝 붙어 잘리지 않도록 약간의 여백 추가 */
+            padding: 5vh 20px; 
+            box-sizing: border-box; /* 패딩 값을 전체 높이 100vh에 포함 */
+            
+            /* 요소를 화면 위에서 아래로 균등하게 배치 (Flexbox) */
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between; /* 핵심: 첫 요소는 맨 위, 마지막 요소는 맨 아래로 밀어냄 */
             align-items: center;
             
             /* 텍스트 스타일: 검은색, 굵게, 가운데 정렬 */
             color: black;
             font-weight: bold;
             text-align: center;
-            line-height: 1.6;
-            
-            /* 글씨 크기를 이전(3배)의 절반인 1.5배(1.5em)로 설정 */
             font-size: 1.5em; 
-        }
-
-        .content {
-            margin-bottom: 30px; /* 텍스트와 링크 사이의 간격 */
+            
+            /* 모바일 화면에서 한글 단어가 중간에 어색하게 끊기지 않도록 설정 */
+            word-break: keep-all; 
         }
 
         a {
@@ -41,17 +41,14 @@
 </head>
 <body>
 
-    <div class="content">
-        오우 안녕하세요<br>
-        당신, 이스터에그를 찾으셨군요!<br>
-        대체 왜 저의 이름을 클릭하신 건지는 모르겠지만..!<br>
-        어찌 됐든 저의 사이트를 즐기고 계신 거겠죠...?<br>
-        아, 참고로 저의 이름은 AI 채팅에 입력해도 무슨 일이 일어납니당<br>
-        꽤 많이 고생한 프로그램이니 소중히 다뤄주세요!<br>
-        (AI 파트가 제일 오래 걸림;;;)<br>
-        <br>
-        감사합니다!!
-    </div>
+    <div>오우 안녕하세요</div>
+    <div>당신, 이스터에그를 찾으셨군요!</div>
+    <div>대체 왜 저의 이름을 클릭하신 건지는 모르겠지만..!</div>
+    <div>어찌 됐든 저의 사이트를 즐기고 계신 거겠죠...?</div>
+    <div>아, 참고로 저의 이름은 AI 채팅에 입력해도 무슨 일이 일어납니당</div>
+    <div>꽤 많이 고생한 프로그램이니 소중히 다뤄주세요!</div>
+    <div>(AI 파트가 제일 오래 걸림;;;)</div>
+    <div>감사합니다!!</div>
 
     <a href="https://gimpohigh.github.io/course/">다시 돌아가기</a>
 
