@@ -8,7 +8,8 @@
         body {
             /* 흰색 바탕 및 화면 전체 높이 사용 */
             background-color: white;
-            height: 100vh;
+            min-height: 100vh;
+            gap: 1em;
             margin: 0;
             
             /* 기기 화면 모서리에 글자가 완전히 바짝 붙어 잘리지 않도록 약간의 여백 추가 */
@@ -41,16 +42,26 @@
 </head>
 <body>
 
-    <div>오우 안녕하세요</div>
-    <div>당신, 이스터에그를 찾으셨군요!</div>
-    <div>대체 왜 저의 이름을 클릭하신 건지는 모르겠지만..!</div>
-    <div>어찌 됐든 저의 사이트를 즐기고 계신 거겠죠...?</div>
-    <div>아, 참고로 저의 이름은 AI 채팅에 입력해도 무슨 일이 일어납니당</div>
-    <div>꽤 많이 고생한 프로그램이니 소중히 다뤄주세요!</div>
-    <div>(AI 파트가 제일 오래 걸림;;;)</div>
-    <div>감사합니다!!</div>
+    <div>안녕하세요</div>
+    <div>이 사이트는 2026학년도 입학생인 제가 수강신청 사이트 개선에 대해</div>
+    <div>생각해보며 거의 1년동안 고민하고 고친 사이트입니다.</div>
+    <div>많은 시행착오가 있었고, 많은 변동 사항이 있었지만,</div>
+    <div>결국에 실제 사이트로 낼 수 있어 좋았습니다.</div>
+    <div>참고로 저는 현재 1학년 6반 재학 중입니다.</div>
+    <div>어느 때나 찾아오시면 간식을 드립니다.</div>
+    <div>이용해주셔서 감사합니다.</div>
 
-    <a href="https://gimpohigh.github.io/course/">다시 돌아가기</a>
-
+    <a id="return" href="../CoursePrimus/">다시 돌아가기</a>
+    <script>
+        const link = document.getElementById('return');
+        const grades = ['CoursePrimus', 'CourseSecundus'];
+        const from = new URLSearchParams(location.search).get('from');
+        const previous = document.referrer && new URL(document.referrer);
+        const via = previous.origin === location.origin && previous.pathname.split('/')[1];
+        let last;
+        try { last = localStorage.getItem('gimpo.lastCourse141'); } catch {}
+        const grade = [from, via, last].find(value => grades.includes(value)) || grades[0];
+        link.href = '../' + grade + '/';
+    </script>
 </body>
 </html>
